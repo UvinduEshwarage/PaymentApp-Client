@@ -19,12 +19,16 @@ export class PaymentDetailService {
     this.http.get<PaymentDetail[]>(this.url).subscribe({
       next: (res) => {
         // console.log('Response: ', res);
-        // this.list = res;
         this.list.set(res);
       },
       error: (err) => {
         console.log('HTTP Error: ', err);
       },
     });
+  }
+  //post method
+
+  postPaymentDetail() {
+    return this.http.post(this.url, this.formData);
   }
 }
